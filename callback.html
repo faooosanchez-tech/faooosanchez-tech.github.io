@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Autorización — Archivo del Tiempo</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Archivo del <span>Tiempo</span></h1>
+<p id="estado">Procesando…</p>
+<p>Código de un solo uso (caduca en minutos): <code id="codigo"></code></p>
+<script>
+// Esta página no envía nada a ningún servidor: solo muestra el código que Google devolvió en la dirección.
+const p = new URLSearchParams(location.search);
+document.getElementById('estado').textContent = p.get('code') ? 'Autorización recibida.' : ('Sin código: ' + (p.get('error') || 'desconocido'));
+document.getElementById('codigo').textContent = p.get('code') || '';
+</script>
+</body></html>
